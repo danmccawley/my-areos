@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AREOS - African Data Center Investment Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --text: #5f6368;
+            --border: #dadce0;
+            --success: #0f9d58;
+            --warning: #f9ab00;
+            --danger: #ea4335;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 5rem 0;
+            color: white;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-header {
+            background: var(--gradient);
+            padding: 1.5rem;
+            color: white;
+        }
+        
+        .project-location {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .project-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        
+        .project-body {
+            padding: 1.5rem;
+        }
+        
+        .project-specs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .spec-item {
+            text-align: center;
+        }
+        
+        .spec-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .spec-label {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+        
+        .project-metrics {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            color: var(--text);
+        }
+        
+        .metric-value {
+            font-weight: bold;
+        }
+        
+        /* Investment Calculator */
+        .calculator {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+        
+        .calc-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-group label {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+        
+        .input-group input,
+        .input-group select {
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .range-slider {
+            width: 100%;
+        }
+        
+        .range-value {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        
+        .calc-results {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        
+        .result-item {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--success);
+        }
+        
+        .result-label {
+            font-size: 0.85rem;
+            color: var(--text);
+            margin-top: 0.25rem;
+        }
+        
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .feature-desc {
+            color: var(--text);
+        }
+        
+        /* Portal Sections */
+        .portal-selector {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .portal-btn {
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .portal-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .portal-content {
+            display: none;
+        }
+        
+        .portal-content.active {
+            display: block;
+        }
+        
+        /* Dashboard Mock */
+        .dashboard {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .metric-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .metric-title {
+            color: var(--text);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .metric-change {
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+        
+        .metric-change.positive {
+            color: var(--success);
+        }
+        
+        .metric-change.negative {
+            color: var(--danger);
+        }
+        
+        /* Tables */
+        .data-table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        
+        .data-table thead {
+            background: var(--light);
+        }
+        
+        .data-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .data-table td {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .data-table tr:hover {
+            background: var(--light);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status-badge.operational {
+            background: #e6f4ea;
+            color: var(--success);
+        }
+        
+        .status-badge.construction {
+            background: #fef7e0;
+            color: var(--warning);
+        }
+        
+        .status-badge.planning {
+            background: #e8eaed;
+            color: var(--text);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section a {
+            color: #9aa0a6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #5f6368;
+            text-align: center;
+            color: #9aa0a6;
+        }
+        
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            margin: 2px 0;
+            transition: 0.3s;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .calc-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portal-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .portal-btn {
+                width: 200px;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0,0,0,.1);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+        
+        .modal-close:hover {
+            color: var(--dark);
+        }
+        
+        /* Map Container */
+        .map-container {
+            width: 100%;
+            height: 500px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDgwMCA2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmMGYwZjAiLz4KICA8dGV4dCB4PSI0MDAiIHk9IjMwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzk5OSI+SW50ZXJhY3RpdmUgTWFwIFBsYWNlaG9sZGVyPC90ZXh0Pgo8L3N2Zz4=');
+            background-size: cover;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .map-marker {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--danger);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            cursor: pointer;
+        }
+        
+        .map-marker::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            top: 10px;
+            left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">AREOS</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#portal">Portal</a>
+                <a href="#about">About</a>
+                <button class="btn btn-primary" onclick="openModal('loginModal')">Login</button>
+            </div>
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <h1>Powering Africa's Digital Future Through Democratic Investment</h1>
+                    <p>Access institutional-grade data center investments from just $1,000. Join 2,847+ investors earning 22-28% IRR.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" style="background: white; color: var(--primary);" onclick="scrollToSection('projects')">View Projects</button>
+                        <button class="btn btn-secondary" style="border-color: white; color: white;" onclick="openModal('investModal')">Start Investing</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">$940M</div>
+                            <div class="stat-label">Total Investment</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">170MW</div>
+                            <div class="stat-label">Total Capacity</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Countries</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); border-radius: 10px; padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Live Market Metrics</h3>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Demand vs Supply Gap</span>
+                            <span style="font-weight: bold;">300%</span>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); height: 10px; border-radius: 5px;">
+                            <div style="background: white; width: 75%; height: 100%; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Portfolio Occupancy</span>
+                            <span style="font-weight: bold;">78%</span>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); height: 10px; border-radius: 5px;">
+                            <div style="background: white; width: 78%; height: 100%; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Renewable Energy</span>
+                            <span style="font-weight: bold;">45%</span>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); height: 10px; border-radius: 5px;">
+                            <div style="background: #34a853; width: 45%; height: 100%; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title">Six Strategic Data Centers Across Africa</h2>
+            <p class="section-subtitle">Tier III/IV facilities with hyperscaler anchor tenants and long-term contracts</p>
+            
+            <div class="projects-grid">
+                <!-- Cape Town -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-location">🇿🇦 Cape Town</div>
+                        <span class="project-status">Funding</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">40MW</div>
+                                <div class="spec-label">Capacity</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">$220M</div>
+                                <div class="spec-label">Investment</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">Tier III</div>
+                                <div class="spec-label">Certification</div>
+                            </div>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric-row">
+                                <span class="metric-label">Anchor Tenant</span>
+                                <span class="metric-value">Microsoft (LOI)</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Expected IRR</span>
+                                <span class="metric-value">24-26%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Renewable Energy</span>
+                                <span class="metric-value">60%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Funding Progress</span>
+                                <span class="metric-value">65%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showProjectDetails('Cape Town')">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Lagos -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-location">🇳🇬 Lagos</div>
+                        <span class="project-status">Planning</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">35MW</div>
+                                <div class="spec-label">Capacity</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">$200M</div>
+                                <div class="spec-label">Investment</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">Tier III</div>
+                                <div class="spec-label">Certification</div>
+                            </div>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric-row">
+                                <span class="metric-label">Anchor Tenant</span>
+                                <span class="metric-value">Banks/Telcos</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Expected IRR</span>
+                                <span class="metric-value">26-28%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Renewable Energy</span>
+                                <span class="metric-value">40%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Funding Progress</span>
+                                <span class="metric-value">30%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showProjectDetails('Lagos')">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Nairobi -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-location">🇰🇪 Nairobi</div>
+                        <span class="project-status">Design</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">30MW</div>
+                                <div class="spec-label">Capacity</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">$160M</div>
+                                <div class="spec-label">Investment</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">Tier IV</div>
+                                <div class="spec-label">Target</div>
+                            </div>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric-row">
+                                <span class="metric-label">Anchor Tenant</span>
+                                <span class="metric-value">Government/M-PESA</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Expected IRR</span>
+                                <span class="metric-value">22-24%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Renewable Energy</span>
+                                <span class="metric-value">80%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Funding Progress</span>
+                                <span class="metric-value">15%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showProjectDetails('Nairobi')">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Casablanca -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-location">🇲🇦 Casablanca</div>
+                        <span class="project-status">Permitted</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">25MW</div>
+                                <div class="spec-label">Capacity</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">$140M</div>
+                                <div class="spec-label">Investment</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">Tier III</div>
+                                <div class="spec-label">Certification</div>
+                            </div>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric-row">
+                                <span class="metric-label">Anchor Tenant</span>
+                                <span class="metric-value">Orange/OVH</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Expected IRR</span>
+                                <span class="metric-value">20-22%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Renewable Energy</span>
+                                <span class="metric-value">50%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Funding Progress</span>
+                                <span class="metric-value">45%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showProjectDetails('Casablanca')">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Accra -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-location">🇬🇭 Accra</div>
+                        <span class="project-status">Concept</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">20MW</div>
+                                <div class="spec-label">Capacity</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">$120M</div>
+                                <div class="spec-label">Investment</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">Tier III</div>
+                                <div class="spec-label">Certification</div>
+                            </div>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric-row">
+                                <span class="metric-label">Anchor Tenant</span>
+                                <span class="metric-value">ECOWAS</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Expected IRR</span>
+                                <span class="metric-value">22-25%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Renewable Energy</span>
+                                <span class="metric-value">45%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Funding Progress</span>
+                                <span class="metric-value">10%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showProjectDetails('Accra')">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Addis Ababa -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-location">🇪🇹 Addis Ababa</div>
+                        <span class="project-status">MOU</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-specs">
+                            <div class="spec-item">
+                                <div class="spec-value">20MW</div>
+                                <div class="spec-label">Capacity</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">$100M</div>
+                                <div class="spec-label">Investment</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-value">Tier II+</div>
+                                <div class="spec-label">Initial</div>
+                            </div>
+                        </div>
+                        <div class="project-metrics">
+                            <div class="metric-row">
+                                <span class="metric-label">Anchor Tenant</span>
+                                <span class="metric-value">Ethiopia Gov</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Expected IRR</span>
+                                <span class="metric-value">28-32%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Renewable Energy</span>
+                                <span class="metric-value">95%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Funding Progress</span>
+                                <span class="metric-value">5%</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showProjectDetails('Addis Ababa')">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Calculator Section -->
+    <section class="section" id="calculator" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">Investment Calculator</h2>
+            <p class="section-subtitle">Calculate your potential returns across our data center portfolio</p>
+            
+            <div class="calculator">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label>Investment Amount ($)</label>
+                        <input type="range" class="range-slider" id="investmentAmount" min="1000" max="1000000" value="50000" onchange="calculateReturns()">
+                        <div class="range-value" id="amountDisplay">$50,000</div>
+                    </div>
+                    <div class="input-group">
+                        <label>Investment Type</label>
+                        <select id="investmentType" onchange="calculateReturns()">
+                            <option value="token">Security Tokens (Liquid)</option>
+                            <option value="equity">Traditional Equity (Locked)</option>
+                            <option value="debt">Debt Investment</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Facility Selection</label>
+                        <select id="facilitySelect" onchange="calculateReturns()">
+                            <option value="portfolio">Diversified Portfolio (All 6)</option>
+                            <option value="capetown">Cape Town Only</option>
+                            <option value="lagos">Lagos Only</option>
+                            <option value="nairobi">Nairobi Only</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Investment Period (Years)</label>
+                        <select id="investmentPeriod" onchange="calculateReturns()">
+                            <option value="3">3 Years</option>
+                            <option value="5">5 Years</option>
+                            <option value="7" selected>7 Years</option>
+                            <option value="10">10 Years</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="calc-results">
+                    <h3 style="margin-bottom: 1rem;">Projected Returns</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="result-value" id="projectedIRR">24.2%</div>
+                            <div class="result-label">Expected IRR</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="totalReturn">$140,000</div>
+                            <div class="result-label">Total Return</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="cashOnCash">2.8x</div>
+                            <div class="result-label">Cash Multiple</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="annualYield">$8,400</div>
+                            <div class="result-label">Annual Distribution</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: #e6f4ea; border-radius: 5px;">
+                        <p style="color: var(--success); margin: 0;">
+                            <strong>Note:</strong> These are projected returns based on our financial model. Actual returns may vary. Past performance does not guarantee future results.
+                        </p>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="openModal('investModal')">Start Investing Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal Section -->
+    <section class="section" id="portal">
+        <div class="container">
+            <h2 class="section-title">Platform Portal</h2>
+            <p class="section-subtitle">Access tools for General Partners (Sponsors) and Limited Partners (Investors)</p>
+            
+            <div class="portal-selector">
+                <button class="portal-btn active" onclick="switchPortal('gp')">GP Portal (Sponsors)</button>
+                <button class="portal-btn" onclick="switchPortal('lp')">LP Portal (Investors)</button>
+            </div>
+            
+            <!-- GP Portal -->
+            <div class="portal-content active" id="gpPortal">
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <h3>General Partner Dashboard</h3>
+                        <button class="btn btn-primary">Create New Project</button>
+                    </div>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-title">Total Capital Raised</div>
+                            <div class="metric-number">$425M</div>
+                            <div class="metric-change positive">+12% this month</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">Active Investors</div>
+                            <div class="metric-number">2,847</div>
+                            <div class="metric-change positive">+156 new</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">Pipeline Value</div>
+                            <div class="metric-number">$1.2B</div>
+                            <div class="metric-change positive">+$200M</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">Avg. Close Time</div>
+                            <div class="metric-number">4.5 mo</div>
+                            <div class="metric-change positive">-1.5 months</div>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Location</th>
+                                <th>Target Raise</th>
+                                <th>Committed</th>
+                                <th>Investors</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cape Town DC</td>
+                                <td>South Africa</td>
+                                <td>$220M</td>
+                                <td>$143M (65%)</td>
+                                <td>1,247</td>
+                                <td><span class="status-badge construction">Funding</span></td>
+                                <td><button class="btn btn-primary" style="padding: 0.25rem 1rem; font-size: 0.9rem;">Manage</button></td>
+                            </tr>
+                            <tr>
+                                <td>Lagos DC</td>
+                                <td>Nigeria</td>
+                                <td>$200M</td>
+                                <td>$60M (30%)</td>
+                                <td>523</td>
+                                <td><span class="status-badge planning">Planning</span></td>
+                                <td><button class="btn btn-primary" style="padding: 0.25rem 1rem; font-size: 0.9rem;">Manage</button></td>
+                            </tr>
+                            <tr>
+                                <td>Nairobi DC</td>
+                                <td>Kenya</td>
+                                <td>$160M</td>
+                                <td>$24M (15%)</td>
+                                <td>189</td>
+                                <td><span class="status-badge planning">Design</span></td>
+                                <td><button class="btn btn-primary" style="padding: 0.25rem 1rem; font-size: 0.9rem;">Manage</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- LP Portal -->
+            <div class="portal-content" id="lpPortal">
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <h3>Limited Partner Dashboard</h3>
+                        <button class="btn btn-primary">Browse Investments</button>
+                    </div>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-title">Portfolio Value</div>
+                            <div class="metric-number">$125,000</div>
+                            <div class="metric-change positive">+18% YTD</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">Total Invested</div>
+                            <div class="metric-number">$100,000</div>
+                            <div class="metric-change">6 Projects</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">Distributions Received</div>
+                            <div class="metric-number">$18,500</div>
+                            <div class="metric-change positive">+$2,500 this quarter</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">Avg. IRR</div>
+                            <div class="metric-number">23.5%</div>
+                            <div class="metric-change positive">Beating target</div>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Investment</th>
+                                <th>Amount</th>
+                                <th>Tokens/Shares</th>
+                                <th>Current Value</th>
+                                <th>Returns</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cape Town DC Tokens</td>
+                                <td>$50,000</td>
+                                <td>5,000</td>
+                                <td>$62,500</td>
+                                <td>+25%</td>
+                                <td><span class="status-badge operational">Active</span></td>
+                                <td><button class="btn btn-primary" style="padding: 0.25rem 1rem; font-size: 0.9rem;">Details</button></td>
+                            </tr>
+                            <tr>
+                                <td>Lagos DC Tokens</td>
+                                <td>$25,000</td>
+                                <td>2,500</td>
+                                <td>$28,750</td>
+                                <td>+15%</td>
+                                <td><span class="status-badge construction">Funding</span></td>
+                                <td><button class="btn btn-primary" style="padding: 0.25rem 1rem; font-size: 0.9rem;">Details</button></td>
+                            </tr>
+                            <tr>
+                                <td>Portfolio Fund</td>
+                                <td>$25,000</td>
+                                <td>250</td>
+                                <td>$33,750</td>
+                                <td>+35%</td>
+                                <td><span class="status-badge operational">Active</span></td>
+                                <td><button class="btn btn-primary" style="padding: 0.25rem 1rem; font-size: 0.9rem;">Details</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">Platform Features</h2>
+            <p class="section-subtitle">Everything you need for successful infrastructure investment</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">Security Tokens</div>
+                    <div class="feature-desc">ERC-3643 compliant tokens with built-in regulatory compliance</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Real-Time Metrics</div>
+                    <div class="feature-desc">Live facility data including PUE, occupancy, and revenue</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-title">Automated Distributions</div>
+                    <div class="feature-desc">Smart contracts handle quarterly profit distributions</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <div class="feature-title">Global Access</div>
+                    <div class="feature-desc">Invest from anywhere with multi-currency support</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-title">Secondary Market</div>
+                    <div class="feature-desc">Trade tokens on our built-in exchange for liquidity</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <div class="feature-title">ESG Tracking</div>
+                    <div class="feature-desc">Monitor environmental and social impact metrics</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">Mobile App</div>
+                    <div class="feature-desc">Manage investments on the go with iOS/Android apps</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Risk Management</div>
+                    <div class="feature-desc">Professional due diligence and risk assessment tools</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Strategic Locations Across Africa</h2>
+            <p class="section-subtitle">Click on markers to explore each facility location</p>
+            
+            <div class="map-container" id="africaMap">
+                <!-- Map markers positioned relatively -->
+                <div class="map-marker" style="top: 70%; left: 30%;" onclick="showProjectDetails('Cape Town')" title="Cape Town"></div>
+                <div class="map-marker" style="top: 40%; left: 15%;" onclick="showProjectDetails('Lagos')" title="Lagos"></div>
+                <div class="map-marker" style="top: 45%; left: 55%;" onclick="showProjectDetails('Nairobi')" title="Nairobi"></div>
+                <div class="map-marker" style="top: 20%; left: 10%;" onclick="showProjectDetails('Casablanca')" title="Casablanca"></div>
+                <div class="map-marker" style="top: 38%; left: 12%;" onclick="showProjectDetails('Accra')" title="Accra"></div>
+                <div class="map-marker" style="top: 40%; left: 60%;" onclick="showProjectDetails('Addis Ababa')" title="Addis Ababa"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#security">Security</a>
+                    <a href="#api">API Docs</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Investors</h4>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#browse">Browse Projects</a>
+                    <a href="#calculator">Calculator</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Sponsors</h4>
+                    <a href="#raise">Raise Capital</a>
+                    <a href="#tokenization">Tokenization</a>
+                    <a href="#case-studies">Case Studies</a>
+                    <a href="#demo">Request Demo</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#about">About</a>
+                    <a href="#team">Team</a>
+                    <a href="#press">Press</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AREOS Platform. All rights reserved. | Securities offered through AREOS Securities LLC, member FINRA/SIPC</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to AREOS</h3>
+                <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group" style="margin-bottom: 1rem;">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="input-group" style="margin-bottom: 1rem;">
+                    <label>Password</label>
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" style="color: var(--primary);">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="investModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Start Your Investment Journey</h3>
+                <span class="modal-close" onclick="closeModal('investModal')">&times;</span>
+            </div>
+            <form onsubmit="handleInvestmentStart(event)">
+                <div class="input-group" style="margin-bottom: 1rem;">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="input-group" style="margin-bottom: 1rem;">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="input-group" style="margin-bottom: 1rem;">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="+1 234 567 8900">
+                </div>
+                <div class="input-group" style="margin-bottom: 1rem;">
+                    <label>Investment Amount</label>
+                    <select required>
+                        <option value="">Select amount range</option>
+                        <option value="1k-10k">$1,000 - $10,000</option>
+                        <option value="10k-50k">$10,000 - $50,000</option>
+                        <option value="50k-100k">$50,000 - $100,000</option>
+                        <option value="100k+">$100,000+</option>
+                    </select>
+                </div>
+                <div class="input-group" style="margin-bottom: 1rem;">
+                    <label>Investor Type</label>
+                    <select required>
+                        <option value="">Select type</option>
+                        <option value="individual">Individual</option>
+                        <option value="institutional">Institutional</option>
+                        <option value="family-office">Family Office</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Get Started</button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--text); font-size: 0.9rem;">
+                    By submitting, you agree to our Terms of Service and Privacy Policy
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Investment Calculator
+        function calculateReturns() {
+            const amount = document.getElementById('investmentAmount').value;
+            const type = document.getElementById('investmentType').value;
+            const facility = document.getElementById('facilitySelect').value;
+            const period = document.getElementById('investmentPeriod').value;
+            
+            // Display amount
+            document.getElementById('amountDisplay').textContent = '$' + parseInt(amount).toLocaleString();
+            
+            // Calculate returns based on selections
+            let baseIRR = 24.2;
+            let multiplier = 2.8;
+            
+            // Adjust based on type
+            if (type === 'equity') {
+                baseIRR -= 2;
+                multiplier -= 0.3;
+            } else if (type === 'debt') {
+                baseIRR = 12;
+                multiplier = 1.5;
+            }
+            
+            // Adjust based on facility
+            if (facility === 'lagos') {
+                baseIRR += 2;
+                multiplier += 0.2;
+            } else if (facility === 'capetown') {
+                baseIRR -= 1;
+                multiplier -= 0.1;
+            }
+            
+            // Calculate values
+            const totalReturn = amount * multiplier;
+            const annualYield = (totalReturn - amount) / period;
+            
+            // Update display
+            document.getElementById('projectedIRR').textContent = baseIRR.toFixed(1) + '%';
+            document.getElementById('totalReturn').textContent = '$' + parseInt(totalReturn).toLocaleString();
+            document.getElementById('cashOnCash').textContent = multiplier.toFixed(1) + 'x';
+            document.getElementById('annualYield').textContent = '$' + parseInt(annualYield).toLocaleString();
+        }
+        
+        // Portal Switcher
+        function switchPortal(type) {
+            const buttons = document.querySelectorAll('.portal-btn');
+            const contents = document.querySelectorAll('.portal-content');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            if (type === 'gp') {
+                buttons[0].classList.add('active');
+                document.getElementById('gpPortal').classList.add('active');
+            } else {
+                buttons[1].classList.add('active');
+                document.getElementById('lpPortal').classList.add('active');
+            }
+        }
+        
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Form Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('Login functionality would be implemented here. For demo purposes, you can explore the platform freely.');
+            closeModal('loginModal');
+        }
+        
+        function handleInvestmentStart(e) {
+            e.preventDefault();
+            alert('Thank you for your interest! In a production environment, this would start your KYC process and investment journey.');
+            closeModal('investModal');
+        }
+        
+        // Project Details
+        function showProjectDetails(city) {
+            alert(`Detailed information for ${city} Data Center:\n\nThis would open a comprehensive project page with:\n- Full specifications\n- Financial projections\n- Risk analysis\n- Investment documents\n- Virtual facility tour\n- Management team info`);
+        }
+        
+        // Smooth Scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+        
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // Initialize calculator on load
+        window.onload = function() {
+            calculateReturns();
+            
+            // Add animation to stats when visible
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.5s ease forwards';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.project-card, .feature-card').forEach(el => {
+                observer.observe(el);
+            });
+        }
+        
+        // Add fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
